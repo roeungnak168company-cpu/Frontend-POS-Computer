@@ -369,62 +369,78 @@ export const ExpensePage = () => {
         }}
       >
         <Space>
-          <div>Expense Filter:</div>
-
-          <Input
-            placeholder="Search expense"
-            prefix={<SearchOutlined style={{ color: "gray" }} />}
-            allowClear
-            value={filter.text_search}
-            onChange={(e) =>
-              setFilter((pre) => ({ ...pre, text_search: e.target.value }))
-            }
-            onPressEnter={handleSearch}
-          />
-
-          <Select
-            allowClear
-            placeholder="Select Status"
-            style={{ width: 150 }}
-            value={filter.status_filter}
-            onChange={(value) =>
-              setFilter((pre) => ({ ...pre, status_filter: value ?? null }))
-            }
-            options={[
-              { label: "Pending", value: "pending" },
-              { label: "Paid", value: "paid" },
-              { label: "Cancelled", value: "cancel" },
-            ]}
-          />
-
-          <DatePicker.RangePicker
-            value={filter.date_range}
-            onChange={(values) => {
-              if (values) {
-                setFilter((p) => ({
-                  ...p,
-                  date_range: values,
-                  start_date: values[0].format("YYYY-MM-DD"),
-                  end_date: values[1].format("YYYY-MM-DD"),
-                }));
-              } else {
-                setFilter((p) => ({
-                  ...p,
-                  date_range: null,
-                  start_date: null,
-                  end_date: null,
-                }));
-              }
+          <Row
+            gutter={[8, 8]}
+            style={{
+              whiteSpace: "nowrap",
+              overflowX: "auto",
+              display: "flex",
+              alignItems: "center",
             }}
-          />
+          >
+            <Col style={{ flexShrink: 0 }}>
+              <div>Expense Filter:</div>
+            </Col>
+            <Col xs={24} sm={24} md={8} lg={4} style={{ flexShrink: 0 }}>
+              <Input
+                placeholder="Search expense"
+                prefix={<SearchOutlined style={{ color: "gray" }} />}
+                allowClear
+                value={filter.text_search}
+                onChange={(e) =>
+                  setFilter((pre) => ({ ...pre, text_search: e.target.value }))
+                }
+                onPressEnter={handleSearch}
+              />
+            </Col>
+            <Col xs={24} sm={24} md={8} lg={4} style={{ flexShrink: 0 }}>
+              <Select
+                allowClear
+                placeholder="Select Status"
+                style={{ width: 150 }}
+                value={filter.status_filter}
+                onChange={(value) =>
+                  setFilter((pre) => ({ ...pre, status_filter: value ?? null }))
+                }
+                options={[
+                  { label: "Pending", value: "pending" },
+                  { label: "Paid", value: "paid" },
+                  { label: "Cancelled", value: "cancel" },
+                ]}
+              />
+            </Col>
+            <Col style={{ flexShrink: 0 }}>
+              <DatePicker.RangePicker
+                value={filter.date_range}
+                onChange={(values) => {
+                  if (values) {
+                    setFilter((p) => ({
+                      ...p,
+                      date_range: values,
+                      start_date: values[0].format("YYYY-MM-DD"),
+                      end_date: values[1].format("YYYY-MM-DD"),
+                    }));
+                  } else {
+                    setFilter((p) => ({
+                      ...p,
+                      date_range: null,
+                      start_date: null,
+                      end_date: null,
+                    }));
+                  }
+                }}
+              />
+            </Col>
+            <Space>
+              <Button type="primary" danger onClick={resetFilter}>
+                <IoMdRefresh /> Reset
+              </Button>
 
-          <Button type="primary" danger onClick={resetFilter}>
-            <IoMdRefresh /> Reset
-          </Button>
-
-          <Button type="primary" onClick={handleSearch}>
-            <LuTextSearch /> Search
-          </Button>
+              <Button type="primary" onClick={handleSearch}>
+                <LuTextSearch /> Search
+              </Button>
+            </Space>
+          </Row>
         </Space>
 
         <Space>
@@ -432,6 +448,7 @@ export const ExpensePage = () => {
             <AiOutlinePrinter size={18} />
             Export
           </Button>
+
           <Button type="primary" onClick={handleOpenModal}>
             <FaPlus /> Add Expense
           </Button>
